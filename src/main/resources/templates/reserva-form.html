@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulário de Reserva</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 th:if="${reserva.id == null}">Nova Reserva</h1>
+    <h1 th:if="${reserva.id != null}">Editar Reserva</h1>
+    <form action="#" th:action="@{/web/reservas}" th:object="${reserva}" method="post">
+        <input type="hidden" th:field="*{id}" />
+        <div class="form-group">
+            <label for="clienteId">ID do Cliente</label>
+            <input type="number" class="form-control" id="clienteId" th:field="*{clienteId}" required>
+        </div>
+        <div class="form-group">
+            <label for="nomeHospede">Nome do Hóspede</label>
+            <input type="text" class="form-control" id="nomeHospede" th:field="*{nomeHospede}" required>
+        </div>
+        <div class="form-group">
+            <label for="dataEntrada">Data de Entrada</label>
+            <input type="date" class="form-control" id="dataEntrada" th:field="*{dataEntrada}" required>
+        </div>
+        <div class="form-group">
+            <label for="dataSaida">Data de Saída</label>
+            <input type="date" class="form-control" id="dataSaida" th:field="*{dataSaida}" required>
+        </div>
+        <div class="form-group">
+            <label for="quantidadePessoas">Quantidade de Pessoas</label>
+            <input type="number" class="form-control" id="quantidadePessoas" th:field="*{quantidadePessoas}" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a href="/web/reservas" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

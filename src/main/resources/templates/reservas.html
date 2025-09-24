@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservas de Hotel</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1>Reservas</h1>
+    <a href="/web/reservas/novo" class="btn btn-primary mb-3">Nova Reserva</a>
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID da Reserva</th>
+            <th>ID do Cliente</th>
+            <th>Nome do Hóspede</th>
+            <th>Data de Entrada</th>
+            <th>Data de Saída</th>
+            <th>Quantidade de Pessoas</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="reserva : ${reservas}">
+            <td th:text="${reserva.id}"></td>
+            <td th:text="${reserva.clienteId}"></td>
+            <td th:text="${reserva.nomeHospede}"></td>
+            <td th:text="${reserva.dataEntrada}"></td>
+            <td th:text="${reserva.dataSaida}"></td>
+            <td th:text="${reserva.quantidadePessoas}"></td>
+            <td>
+                <a th:href="@{/web/reservas/editar/{id}(id=${reserva.id})}" class="btn btn-sm btn-info">Editar</a>
+                <a th:href="@{/web/reservas/deletar/{id}(id=${reserva.id})}" class="btn btn-sm btn-danger">Deletar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
